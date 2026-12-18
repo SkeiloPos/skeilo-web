@@ -1,0 +1,131 @@
+---
+const rows = [
+	{
+		sintoma: 'Procesos manuales',
+		pasa: 'Hojas de cálculo y tareas repetitivas que consumen horas del equipo y generan errores que no escalan.',
+		skeilo: 'Automatizamos el flujo completo y conectamos lo que hoy se hace a mano.',
+	},
+	{
+		sintoma: 'Herramientas que no se hablan',
+		pasa: 'Datos dispersos en varias plataformas, sin una fuente única de verdad para decidir.',
+		skeilo: 'Una plataforma centralizada: un solo panel, un solo dato verdadero.',
+	},
+	{
+		sintoma: 'Sistemas que no escalan',
+		pasa: 'Lo que funciona con pocos clientes se rompe cuando el negocio crece.',
+		skeilo: 'Arquitectura cloud pensada para crecer sin reescribir todo cada vez.',
+	},
+];
+---
+
+<section id="diagnostico" class="diagnostico sheet-divider">
+	<div class="container">
+		<div class="section-head" data-reveal>
+			<h2>El software genérico no encaja con tu operación — esto es lo que vemos.</h2>
+			<div class="title-block">
+				<dl>
+					<div class="field">
+						<dt>Hoja</dt>
+						<dd>01</dd>
+					</div>
+					<div class="field">
+						<dt>Sección</dt>
+						<dd>Diagnóstico</dd>
+					</div>
+				</dl>
+			</div>
+		</div>
+
+		<div class="schedule" data-reveal>
+			<table>
+				<thead>
+					<tr>
+						<th>Síntoma</th>
+						<th>Qué pasa</th>
+						<th>Con Skeilo</th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						rows.map((row) => (
+							<tr>
+								<td class="cell-sintoma">{row.sintoma}</td>
+								<td class="cell-muted">{row.pasa}</td>
+								<td class="cell-accent">{row.skeilo}</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</section>
+
+<style>
+	.diagnostico {
+		padding: 88px 0;
+	}
+
+	.schedule {
+		margin: 44px 0 0;
+		border: 1px solid var(--line-strong);
+		overflow-x: auto;
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		min-width: 720px;
+	}
+
+	th {
+		text-align: left;
+		font: 600 10.5px var(--font-mono);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted);
+		padding: 14px 20px;
+		border-bottom: 1px solid var(--line-strong);
+		background: var(--panel);
+	}
+
+	td {
+		padding: 20px;
+		border-bottom: 1px solid var(--line);
+		vertical-align: top;
+		font: 400 15px / 1.55 var(--font-sans);
+	}
+
+	tr:last-child td {
+		border-bottom: none;
+	}
+
+	.cell-sintoma {
+		font-weight: 600;
+		color: var(--paper);
+		width: 20%;
+		white-space: nowrap;
+	}
+
+	.cell-muted {
+		color: var(--muted);
+		width: 42%;
+	}
+
+	.cell-accent {
+		color: var(--paper);
+		width: 38%;
+	}
+
+	.cell-accent::before {
+		content: '→ ';
+		color: var(--accent);
+		font-weight: 600;
+	}
+
+	@media (max-width: 720px) {
+		.diagnostico {
+			padding: 56px 0;
+		}
+	}
+</style>

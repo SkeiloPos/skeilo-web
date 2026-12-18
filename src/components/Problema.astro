@@ -1,27 +1,33 @@
 ---
 const problems = [
 	{
-		icon: '🔁',
 		title: 'Procesos manuales que agotan al equipo',
 		desc: 'Hojas de cálculo, tareas repetitivas y errores humanos que no escalan y consumen las horas que deberían ir a crecer.',
+		icon: 'repeat',
 	},
 	{
-		icon: '🧩',
 		title: 'Herramientas que no se hablan entre sí',
 		desc: 'Datos dispersos en 10 plataformas y ninguna fuente única de verdad para tomar decisiones con confianza.',
+		icon: 'puzzle',
 	},
 	{
-		icon: '📉',
 		title: 'Sistemas que se rompen al crecer',
 		desc: 'Lo que funcionaba con 100 clientes colapsa con 10.000. Cada cliente nuevo te cuesta más, no menos.',
+		icon: 'trend-down',
 	},
 ];
+
+const icons: Record<string, string> = {
+	repeat: 'M3 6h7a3 3 0 0 1 3 3v1m0 0 2-2m-2 2-2-2M13 10H6a3 3 0 0 1-3-3V6m0 0 2 2M3 6l2-2',
+	puzzle:
+		'M6 3h3v2a1.3 1.3 0 0 0 2.4.7A1.3 1.3 0 0 1 13 7v3h-2a1.3 1.3 0 0 0 0 2.6V13H8a1.3 1.3 0 0 0-2.6 0H3v-3a1.3 1.3 0 0 0 0-2.6V6h3V3Z',
+	'trend-down': 'M2.5 4.5 7 9l2.5-2.5L13.5 11M10 11h3.5V7.5',
+};
 ---
 
 <section id="problema" class="problema">
 	<div class="section-inner">
-		<div data-reveal class="section-head">
-			<span class="eyebrow eyebrow--blue">01 — El problema</span>
+		<div class="section-head">
 			<h2>El software genérico te está frenando — y cuesta más de lo que crees.</h2>
 			<p>
 				Cada hora que tu equipo dedica a tareas repetitivas, cada dato atrapado en una hoja de
@@ -30,13 +36,21 @@ const problems = [
 			</p>
 		</div>
 
-		<div class="problema-grid">
+		<div class="problema-grid" data-motion-stagger>
 			{
 				problems.map((problem) => (
-					<div data-reveal class="problema-card">
-						<div class="problema-icon" aria-hidden="true">
-							{problem.icon}
-						</div>
+					<div class="problema-card">
+						<span class="problema-icon" aria-hidden="true">
+							<svg width="20" height="20" viewBox="0 0 16 16" fill="none">
+								<path
+									d={icons[problem.icon]}
+									stroke="currentColor"
+									stroke-width="1.3"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</span>
 						<h3>{problem.title}</h3>
 						<p>{problem.desc}</p>
 					</div>
@@ -49,8 +63,7 @@ const problems = [
 <style>
 	.problema {
 		padding: 96px 24px;
-		background: var(--color-navy-alt);
-		border-top: 1px solid rgba(255, 255, 255, 0.07);
+		background: var(--color-paper-alt);
 	}
 
 	.section-inner {
@@ -58,73 +71,71 @@ const problems = [
 		margin: 0 auto;
 	}
 
-	.eyebrow {
-		font: 500 12px var(--font-mono);
-		letter-spacing: 0.2em;
-		text-transform: uppercase;
-	}
-
-	.eyebrow--blue {
-		color: var(--color-blue);
-	}
-
 	.section-head {
 		max-width: 720px;
 	}
 
 	.section-head h2 {
-		font: 600 clamp(30px, 4.5vw, 50px) / 1.04 var(--font-display);
-		letter-spacing: -0.025em;
-		margin: 16px 0 0;
+		font: 700 clamp(28px, 4vw, 44px) / 1.08 var(--font-display);
+		letter-spacing: -0.02em;
+		margin: 0;
+		color: var(--ink);
 	}
 
 	.section-head p {
-		font: 400 18px / 1.6 var(--font-sans);
-		color: var(--color-ink-muted);
+		font: 400 17px / 1.6 var(--font-sans);
+		color: var(--ink-muted);
 		margin: 18px 0 0;
 	}
 
 	.problema-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		gap: 20px;
+		gap: 18px;
 		margin: 44px 0 0;
 	}
 
-	.problema-grid > :nth-child(2) {
-		transition-delay: 0.06s;
-	}
-	.problema-grid > :nth-child(3) {
-		transition-delay: 0.12s;
-	}
 
 	.problema-card {
-		background: linear-gradient(180deg, rgba(255, 90, 90, 0.06), rgba(255, 255, 255, 0.01));
-		border: 1px solid rgba(255, 120, 120, 0.14);
-		border-radius: 16px;
+		background: rgba(255, 255, 255, 0.03);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
 		padding: 26px;
+		box-shadow: var(--shadow-card);
+		transition: transform 0.2s;
+	}
+
+	.problema-card:hover {
+		transform: translateY(-4px);
 	}
 
 	.problema-icon {
-		font-size: 26px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border-radius: var(--radius-sm);
+		background: var(--color-blue-soft);
+		color: var(--color-blue);
 	}
 
 	.problema-card h3 {
-		font: 600 20px var(--font-display);
+		font: 600 19px var(--font-display);
 		letter-spacing: -0.01em;
-		margin: 14px 0 0;
+		margin: 18px 0 0;
+		color: var(--ink);
 	}
 
 	.problema-card p {
-		font: 400 15px / 1.6 var(--font-sans);
-		color: var(--color-ink-muted);
+		font: 400 14.5px / 1.6 var(--font-sans);
+		color: var(--ink-muted);
 		margin: 10px 0 0;
 	}
 
 	@media (max-width: 980px) {
 		.problema {
-			padding-top: 64px;
-			padding-bottom: 64px;
+			padding: 64px 24px;
 		}
 
 		.problema-grid {
@@ -134,11 +145,17 @@ const problems = [
 
 	@media (max-width: 620px) {
 		.problema {
-			padding: 48px 18px;
+			padding: 52px 18px;
 		}
 
 		.problema-grid {
 			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.problema-card {
+			transition: none;
 		}
 	}
 </style>

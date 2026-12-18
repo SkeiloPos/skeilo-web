@@ -13,12 +13,16 @@ const bullets = [
 		text: 'infraestructura que soporta 100 o 100.000 clientes sin reescribir todo.',
 	},
 ];
+
+const sideFacts = [
+	{ value: '−41%', label: 'costos operativos frente a operación manual' },
+	{ value: '2 sem', label: 'a la primera entrega útil' },
+];
 ---
 
 <section id="solucion" class="solucion">
 	<div class="solucion-grid">
-		<div data-reveal>
-			<span class="eyebrow eyebrow--mint">02 — La solución</span>
+		<div data-motion="fade-left">
 			<h2>Software hecho para tu operación, no para el promedio.</h2>
 			<p>
 				Analizamos cómo trabaja tu empresa hoy y construimos exactamente lo que necesita: sistemas
@@ -29,9 +33,15 @@ const bullets = [
 				{
 					bullets.map((bullet) => (
 						<div class="bullet">
-							<span class="bullet-arrow" aria-hidden="true">
-								→
-							</span>
+							<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M3.5 8h9m0 0L8.5 4m4 4-4 4"
+									stroke="currentColor"
+									stroke-width="1.6"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
 							<span>
 								<b>{bullet.lead}</b> {bullet.text}
 							</span>
@@ -41,24 +51,22 @@ const bullets = [
 			</div>
 		</div>
 
-		<div data-reveal class="stats-wrap">
-			<div class="stats-grid">
-				<div class="stat stat--feature">
-					<span class="stat-icon" aria-hidden="true">⚡</span>
-					<div>
-						<div class="stat-value">3×</div>
-						<div class="stat-label">más velocidad de entrega vs. desarrollo tradicional</div>
-					</div>
-				</div>
-				<div class="stat">
-					<div class="stat-value stat-value--sm">−41%</div>
-					<div class="stat-label stat-label--sm">costos operativos</div>
-				</div>
-				<div class="stat">
-					<div class="stat-value stat-value--sm">2 sem</div>
-					<div class="stat-label stat-label--sm">a la primera entrega útil</div>
-				</div>
+		<div class="feature-panel" data-motion="fade-right">
+			<div class="feature-stat">
+				<div class="feature-value figure" data-motion-countup>3×</div>
+				<p class="feature-label">más velocidad de entrega frente a desarrollo tradicional</p>
 			</div>
+
+			<ul class="side-facts">
+				{
+					sideFacts.map((fact) => (
+						<li>
+							<span class="side-value figure" data-motion-countup>{fact.value}</span>
+							<span class="side-label">{fact.label}</span>
+						</li>
+					))
+				}
+			</ul>
 		</div>
 	</div>
 </section>
@@ -66,45 +74,35 @@ const bullets = [
 <style>
 	.solucion {
 		padding: 96px 24px;
-		background: linear-gradient(180deg, transparent, rgba(0, 224, 184, 0.04), transparent);
-		border-top: 1px solid rgba(255, 255, 255, 0.07);
 	}
 
 	.solucion-grid {
 		max-width: 1280px;
 		margin: 0 auto;
 		display: grid;
-		grid-template-columns: 0.9fr 1.1fr;
+		grid-template-columns: 0.95fr 1.05fr;
 		gap: 56px;
 		align-items: center;
 	}
 
-	.eyebrow {
-		font: 500 12px var(--font-mono);
-		letter-spacing: 0.2em;
-		text-transform: uppercase;
-	}
-
-	.eyebrow--mint {
-		color: var(--color-mint);
-	}
-
 	.solucion-grid h2 {
-		font: 600 clamp(30px, 4.5vw, 50px) / 1.04 var(--font-display);
-		letter-spacing: -0.025em;
-		margin: 16px 0 0;
+		font: 700 clamp(28px, 4vw, 44px) / 1.08 var(--font-display);
+		letter-spacing: -0.02em;
+		margin: 0;
+		color: var(--ink);
 	}
 
 	.solucion-grid > div > p {
-		font: 400 18px / 1.6 var(--font-sans);
-		color: var(--color-ink-muted);
+		font: 400 17px / 1.6 var(--font-sans);
+		color: var(--ink-muted);
 		margin: 18px 0 0;
+		max-width: 52ch;
 	}
 
 	.bullets {
 		display: flex;
 		flex-direction: column;
-		gap: 14px;
+		gap: 16px;
 		margin: 28px 0 0;
 	}
 
@@ -114,96 +112,89 @@ const bullets = [
 		align-items: flex-start;
 	}
 
-	.bullet-arrow {
-		color: var(--color-mint);
-		font-size: 18px;
-		margin-top: 1px;
+	.bullet svg {
+		flex: none;
+		margin-top: 4px;
+		color: var(--color-blue);
 	}
 
 	.bullet span:last-child {
-		color: var(--color-ink-soft);
+		color: var(--ink-muted);
 		font-size: 16px;
 	}
 
 	.bullet b {
-		color: var(--color-white);
+		color: var(--ink);
 	}
 
-	.stats-wrap {
-		position: relative;
+	.feature-panel {
+		background: var(--gradient-panel);
+		border: 1px solid var(--line-on-navy);
+		border-radius: var(--radius-xl);
+		padding: 40px;
+		box-shadow: var(--shadow-panel);
 	}
 
-	.stats-grid {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
+	.feature-value {
+		font-size: clamp(46px, 5.5vw, 64px);
+		font-weight: 600;
+		color: var(--color-mint);
+		line-height: 1;
+	}
+
+	.feature-label {
+		margin: 14px 0 0;
+		font: 400 16px / 1.5 var(--font-sans);
+		color: var(--ink-on-navy);
+		max-width: 32ch;
+	}
+
+	.side-facts {
+		list-style: none;
+		margin: 34px 0 0;
+		padding: 26px 0 0;
+		border-top: 1px solid var(--line-on-navy);
+		display: flex;
+		flex-direction: column;
 		gap: 16px;
 	}
 
-	.stat {
-		background: rgba(255, 255, 255, 0.03);
-		border: 1px solid rgba(255, 255, 255, 0.08);
-		border-radius: 16px;
-		padding: 22px;
-	}
-
-	.stat--feature {
-		background: linear-gradient(160deg, var(--color-card), var(--color-navy));
-		border-color: rgba(120, 200, 255, 0.16);
-		border-radius: 16px;
-		padding: 24px;
-		grid-row: span 2;
+	.side-facts li {
 		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		min-height: 230px;
+		align-items: baseline;
+		gap: 14px;
 	}
 
-	.stat-icon {
-		font-size: 28px;
+	.side-value {
+		font-size: 22px;
+		font-weight: 600;
+		color: #fff;
+		min-width: 64px;
 	}
 
-	.stat-value {
-		font: 700 38px var(--font-display);
-		color: var(--color-mint);
-	}
-
-	.stat-value--sm {
-		font-size: 30px;
-		color: var(--color-white);
-	}
-
-	.stat-label {
-		color: var(--color-ink-muted);
-		font-size: 14px;
-		margin-top: 4px;
-	}
-
-	.stat-label--sm {
-		font-size: 13.5px;
+	.side-label {
+		font: 400 14px / 1.45 var(--font-sans);
+		color: var(--ink-on-navy-muted);
 	}
 
 	@media (max-width: 980px) {
 		.solucion {
-			padding-top: 64px;
-			padding-bottom: 64px;
+			padding: 64px 24px;
 		}
 
 		.solucion-grid {
 			grid-template-columns: 1fr;
+			gap: 40px;
 		}
 	}
 
 	@media (max-width: 620px) {
 		.solucion {
-			padding: 48px 18px;
+			padding: 52px 18px;
 		}
 
-		.stats-grid {
-			grid-template-columns: 1fr;
-		}
-
-		.stat--feature {
-			grid-row: auto;
+		.feature-panel {
+			padding: 30px 26px;
 		}
 	}
 </style>

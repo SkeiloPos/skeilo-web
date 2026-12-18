@@ -1,65 +1,128 @@
----
----
-
 <header class="hero">
-	<div class="hero-inner">
+	<div class="hero-grid">
 		<div class="hero-copy">
-			<div class="hero-eyebrow">
-				<span class="hero-dot" aria-hidden="true"></span>
-				Socio tecnológico para PYMES y SaaS
-			</div>
-			<h1>
-				Software a medida que convierte tu operación en tu <span class="grad-text"
-					>ventaja competitiva</span
-				>.
+			<h1 data-motion="fade-up">
+				Software a medida que impulsa <span class="accent">tu crecimiento.</span>
 			</h1>
-			<p>
-				Diseñamos, automatizamos y escalamos el software que tu negocio necesita — con
-				arquitectura cloud lista para crecer y resultados que puedes medir. Sin plantillas
-				genéricas.
+			<p data-motion="fade-up" data-motion-delay="150">
+				Diseñamos y automatizamos el software que tu negocio necesita, con resultados que puedes
+				medir.
 			</p>
-			<div class="hero-cta">
-				<a href="https://wa.me/573217866817" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-					<span aria-hidden="true">✆</span> Hablemos por WhatsApp
+			<div class="hero-cta" data-motion="fade-up" data-motion-delay="300">
+				<a href="https://wa.me/573217866817" target="_blank" rel="noopener noreferrer" class="btn btn-hero-primary">
+					Hablemos por WhatsApp
 				</a>
-				<a href="#resultados" class="btn btn-secondary">Ver resultados →</a>
-			</div>
-			<div class="hero-trust">
-				<span><span class="check" aria-hidden="true">✓</span> Respuesta &lt; 24 h</span>
-				<span><span class="check" aria-hidden="true">✓</span> Entregas cada 2 semanas</span>
-				<span><span class="check" aria-hidden="true">✓</span> Código que es tuyo</span>
+				<a href="#resultados" class="hero-link">
+					Ver resultados
+					<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+						<path
+							d="M3.5 8h9m0 0L8.5 4m4 4-4 4"
+							stroke="currentColor"
+							stroke-width="1.6"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						></path>
+					</svg>
+				</a>
 			</div>
 		</div>
 
 		<div class="hero-visual">
-			<div class="hero-visual-glow" aria-hidden="true"></div>
-			<div class="hero-panel">
-				<div class="hero-panel-head">
-					<span class="dot dot--red" aria-hidden="true"></span>
-					<span class="dot dot--yellow" aria-hidden="true"></span>
-					<span class="dot dot--green" aria-hidden="true"></span>
-					<span class="hero-panel-label">skeilo · panel de operación</span>
-				</div>
-				<div class="hero-stats">
-					<div class="hero-stat hero-stat--accent">
-						<div class="hero-stat-label">COSTOS OPERATIVOS</div>
-						<div class="hero-stat-value hero-stat-value--mint">−41%</div>
-					</div>
-					<div class="hero-stat">
-						<div class="hero-stat-label">UPTIME</div>
-						<div class="hero-stat-value">99.9%</div>
-					</div>
-					<div class="hero-stat hero-stat--wide">
-						<div class="hero-stat-label">PROCESOS AUTOMATIZADOS</div>
-						<div class="hero-bars" aria-hidden="true">
-							<span style="height:32%"></span>
-							<span style="height:48%"></span>
-							<span style="height:40%"></span>
-							<span style="height:66%"></span>
-							<span class="hero-bars-blue" style="height:80%"></span>
-							<span class="hero-bars-blue" style="height:100%"></span>
-						</div>
-					</div>
+			<span class="shape shape--1" aria-hidden="true"></span>
+			<span class="shape shape--2" aria-hidden="true"></span>
+
+			<div class="hero-panel-wrap">
+				<div class="hero-panel hero-panel--illustration" data-motion="scale-in">
+					<svg
+						class="hero-illustration"
+						viewBox="0 0 1120 566"
+						width="1120"
+						height="566"
+						fill="none"
+						role="img"
+						aria-label="Ilustración de bloques y módulos conectados entre sí, representando una arquitectura de software modular construida a medida"
+					>
+						<defs>
+							<filter id="blockShadow" x="-40%" y="-40%" width="180%" height="180%">
+								<feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#010611" flood-opacity="0.38" />
+							</filter>
+							<pattern id="dotgrid" width="28" height="28" patternUnits="userSpaceOnUse">
+								<circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07" />
+							</pattern>
+						</defs>
+
+						<rect width="1120" height="566" fill="url(#dotgrid)" />
+
+						<g class="ill-connections">
+							<line x1="560" y1="290" x2="230" y2="150" />
+							<line x1="560" y1="290" x2="860" y2="140" />
+							<line x1="560" y1="290" x2="210" y2="430" />
+							<line x1="560" y1="290" x2="880" y2="440" />
+						</g>
+
+						<circle class="ill-node ill-node--mint" cx="395" cy="220" r="5.5" />
+						<circle class="ill-node ill-node--blue" cx="710" cy="215" r="5.5" />
+						<circle class="ill-node ill-node--mint" cx="385" cy="360" r="5.5" />
+						<circle class="ill-node ill-node--blue" cx="720" cy="365" r="5.5" />
+
+						<g filter="url(#blockShadow)" transform="rotate(-6 230 150)">
+							<rect class="ill-block ill-block--mint" x="160" y="80" width="140" height="140" rx="24" />
+							<g class="ill-icon ill-icon--mint" transform="translate(206 126) scale(3)">
+								<path d="M5 4 1 8l4 4M11 4l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+							</g>
+						</g>
+
+						<g filter="url(#blockShadow)" transform="rotate(5 860 140)">
+							<rect class="ill-block ill-block--blue" x="795" y="75" width="130" height="130" rx="22" />
+							<g class="ill-icon ill-icon--blue" transform="translate(838 118) scale(2.75)">
+								<path d="M9 1 3 9h4l-1 6 7-9H9l1-5Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+							</g>
+						</g>
+
+						<g filter="url(#blockShadow)" transform="rotate(4 210 430)">
+							<rect class="ill-block ill-block--mint" x="135" y="355" width="150" height="150" rx="26" />
+							<g class="ill-icon ill-icon--mint" transform="translate(184 404) scale(3.2)">
+								<path
+									d="M4.3 11.5a3 3 0 0 1 .4-5.97 4 4 0 0 1 7.4.57 2.8 2.8 0 0 1-.5 5.4H4.3Z"
+									stroke="currentColor"
+									stroke-width="1.1"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</g>
+						</g>
+
+						<g filter="url(#blockShadow)" transform="rotate(-5 880 440)">
+							<rect class="ill-block ill-block--blue" x="810" y="370" width="140" height="140" rx="24" />
+							<g class="ill-icon ill-icon--blue" transform="translate(856 416) scale(3)">
+								<path
+									d="M8 2.2a5.8 5.8 0 1 0 0 11.6 5.8 5.8 0 0 0 0-11.6ZM9.6 6.4 8.9 9.1l-2.7.7.7-2.7 2.7-.7Z"
+									stroke="currentColor"
+									stroke-width="1.1"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</g>
+						</g>
+
+						<g filter="url(#blockShadow)">
+							<rect class="ill-block ill-block--core" x="475" y="205" width="170" height="170" rx="30" />
+							<g class="ill-icon ill-icon--core" transform="translate(528 258) scale(4)">
+								<path
+									d="M8 1.5 13.5 4.75v6.5L8 14.5 2.5 11.25v-6.5L8 1.5Z"
+									stroke="currentColor"
+									stroke-width="1"
+									stroke-linejoin="round"
+								/>
+								<path d="M8 1.5V8M8 8l5.5-3.25M8 8l-5.5 3.25" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+							</g>
+						</g>
+
+						<circle class="ill-particle" cx="950" cy="250" r="3" />
+						<circle class="ill-particle" cx="120" cy="260" r="3" />
+						<circle class="ill-particle" cx="650" cy="470" r="3" />
+						<circle class="ill-particle" cx="300" cy="490" r="3" />
+					</svg>
 				</div>
 			</div>
 		</div>
@@ -68,258 +131,233 @@
 
 <style>
 	.hero {
-		position: relative;
-		z-index: 1;
 		max-width: 1280px;
 		margin: 0 auto;
-		padding: 64px 24px 96px;
+		padding: 64px 24px 56px;
+		min-height: calc(100vh - var(--navbar-height));
+		min-height: calc(100dvh - var(--navbar-height));
+		display: flex;
+		align-items: center;
 	}
 
-	.hero-inner {
+	.hero-grid {
+		width: 100%;
 		display: grid;
-		grid-template-columns: 1.05fr 0.95fr;
-		gap: 56px;
+		grid-template-columns: 1fr 1fr;
+		gap: 40px;
 		align-items: center;
-	}
-
-	.hero-copy {
-		animation: fadeInUp 0.7s ease both;
-	}
-
-	.hero-eyebrow {
-		font: 500 12px var(--font-mono);
-		letter-spacing: 0.2em;
-		text-transform: uppercase;
-		color: var(--color-mint);
-		display: inline-flex;
-		align-items: center;
-		gap: 9px;
-	}
-
-	.hero-dot {
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: var(--color-mint);
-		box-shadow: 0 0 10px var(--color-mint);
 	}
 
 	.hero-copy h1 {
-		font: 600 clamp(38px, 5.2vw, 66px) / 1.02 var(--font-display);
-		letter-spacing: -0.03em;
-		margin: 20px 0 0;
+		font: 700 clamp(34px, 4.2vw, 52px) / 1.08 var(--font-display);
+		letter-spacing: -0.02em;
+		margin: 0;
+		color: var(--ink);
 	}
 
-	.grad-text {
-		background: linear-gradient(120deg, var(--color-mint), var(--color-blue));
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
+	.hero-copy h1 .accent {
+		color: var(--color-mint);
 	}
 
 	.hero-copy p {
-		font: 400 19px / 1.6 var(--font-sans);
-		color: var(--color-ink-muted);
-		margin: 24px 0 0;
-		max-width: 540px;
+		font: 400 17px / 1.6 var(--font-sans);
+		color: var(--ink-muted);
+		margin: 20px 0 0;
+		max-width: 48ch;
 	}
 
 	.hero-cta {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 14px;
-		margin: 34px 0 0;
+		align-items: center;
+		gap: 22px;
+		margin: 30px 0 0;
+	}
+
+	.hero-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		color: var(--ink);
+		font: 600 15px var(--font-sans);
+		text-decoration: none;
+	}
+
+	.hero-link svg {
+		transition: transform 0.15s;
+	}
+
+	.hero-link:hover {
+		color: var(--color-mint);
+	}
+
+	.hero-link:hover svg {
+		transform: translateX(3px);
 	}
 
 	.btn {
 		display: inline-flex;
 		align-items: center;
-		gap: 10px;
-		font: 600 16px var(--font-sans);
-		padding: 16px 28px;
-		border-radius: 11px;
-		transition:
-			transform 0.2s,
-			box-shadow 0.2s,
-			border-color 0.2s,
-			color 0.2s;
-	}
-
-	.btn-primary {
-		background: var(--color-mint);
-		color: var(--color-navy);
-		box-shadow: 0 10px 34px rgba(0, 224, 184, 0.28);
-	}
-
-	.btn-primary:hover {
-		color: var(--color-navy);
-		transform: translateY(-2px);
-		box-shadow: 0 16px 44px rgba(0, 224, 184, 0.42);
-	}
-
-	.btn-secondary {
-		background: rgba(255, 255, 255, 0.05);
-		color: var(--color-ink);
-		border: 1px solid rgba(255, 255, 255, 0.14);
-	}
-
-	.btn-secondary:hover {
-		color: var(--color-white);
-		border-color: rgba(0, 224, 184, 0.5);
-	}
-
-	.hero-trust {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 22px;
-		margin: 38px 0 0;
-		font: 400 12.5px var(--font-mono);
-		color: var(--color-ink-dim);
-	}
-
-	.hero-trust span {
-		display: flex;
-		align-items: center;
 		gap: 8px;
+		font: 600 15.5px var(--font-sans);
+		padding: 15px 26px;
+		border-radius: var(--radius-md);
+		text-decoration: none;
+		transition:
+			transform 0.15s,
+			background 0.15s,
+			border-color 0.15s,
+			color 0.15s;
 	}
 
-	.check {
-		color: var(--color-mint);
+	.btn-hero-primary {
+		background: var(--color-mint);
+		color: var(--color-navy-deep);
+	}
+
+	.btn-hero-primary:hover {
+		transform: translateY(-1px);
+		background: #19e8c5;
 	}
 
 	.hero-visual {
 		position: relative;
-		animation: fadeInUp 0.8s 0.1s ease both;
 	}
 
-	.hero-visual-glow {
+	.shape {
 		position: absolute;
-		inset: -30px;
-		background: radial-gradient(circle at 60% 40%, rgba(0, 224, 184, 0.18), transparent 70%);
-		filter: blur(10px);
+		z-index: -1;
+		pointer-events: none;
+		border-radius: var(--radius-md);
+	}
+
+	.shape--1 {
+		width: 220px;
+		height: 220px;
+		top: -36px;
+		right: 18px;
+		background: var(--color-mint);
+		opacity: 0.14;
+		transform: rotate(18deg);
+	}
+
+	.shape--2 {
+		width: 140px;
+		height: 140px;
+		bottom: -24px;
+		left: -10px;
+		background: var(--color-blue);
+		opacity: 0.16;
+		transform: rotate(-16deg);
+	}
+
+	.hero-panel-wrap {
+		position: relative;
 	}
 
 	.hero-panel {
-		position: relative;
-		background: linear-gradient(160deg, var(--color-card), var(--color-navy));
-		border: 1px solid rgba(120, 200, 255, 0.16);
-		border-radius: 18px;
-		padding: 20px;
-		box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+		background: var(--gradient-panel);
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius-xl);
+		box-shadow: var(--shadow-panel);
+		overflow: hidden;
 	}
 
-	.hero-panel-head {
-		display: flex;
-		align-items: center;
-		gap: 7px;
-		margin-bottom: 16px;
+	.hero-panel--illustration {
+		padding: 28px;
 	}
 
-	.dot {
-		width: 11px;
-		height: 11px;
-		border-radius: 50%;
+	.hero-illustration {
+		width: 100%;
+		height: auto;
+		display: block;
 	}
 
-	.dot--red {
-		background: #ff5f57;
-	}
-	.dot--yellow {
-		background: #febc2e;
-	}
-	.dot--green {
-		background: #28c840;
+	.ill-connections line {
+		stroke: var(--line-on-navy);
+		stroke-width: 2;
+		stroke-dasharray: 2 9;
+		stroke-linecap: round;
 	}
 
-	.hero-panel-label {
-		margin-left: auto;
-		font: 400 11px var(--font-mono);
-		color: var(--color-ink-dim);
+	.ill-node {
+		stroke: rgba(255, 255, 255, 0.35);
+		stroke-width: 1.5;
 	}
 
-	.hero-stats {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 12px;
+	.ill-node--mint {
+		fill: var(--color-mint);
 	}
 
-	.hero-stat {
-		background: rgba(255, 255, 255, 0.03);
-		border: 1px solid rgba(255, 255, 255, 0.08);
-		border-radius: 12px;
-		padding: 16px;
+	.ill-node--blue {
+		fill: var(--color-blue);
 	}
 
-	.hero-stat--accent {
-		background: rgba(0, 224, 184, 0.08);
-		border-color: rgba(0, 224, 184, 0.2);
+	.ill-particle {
+		fill: #ffffff;
+		opacity: 0.3;
 	}
 
-	.hero-stat--wide {
-		grid-column: span 2;
-		padding: 16px 16px 12px;
+	.ill-block {
+		fill: rgba(255, 255, 255, 0.05);
+		stroke: var(--line-on-navy);
+		stroke-width: 1.5;
 	}
 
-	.hero-stat-label {
-		font: 400 11px var(--font-mono);
-		color: var(--color-ink-muted);
-		letter-spacing: 0.06em;
+	.ill-block--core {
+		fill: rgba(0, 224, 184, 0.12);
+		stroke: rgba(0, 224, 184, 0.4);
 	}
 
-	.hero-stat-value {
-		font: 700 30px var(--font-display);
-		color: var(--color-white);
-		margin-top: 6px;
+	.ill-icon {
+		fill: none;
+		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 
-	.hero-stat-value--mint {
+	.ill-icon--mint {
 		color: var(--color-mint);
 	}
 
-	.hero-stat--wide .hero-stat-label {
-		margin-bottom: 12px;
+	.ill-icon--blue {
+		color: var(--color-blue);
 	}
 
-	.hero-bars {
-		display: flex;
-		align-items: flex-end;
-		gap: 6px;
-		height: 56px;
-	}
-
-	.hero-bars span {
-		flex: 1;
-		border-radius: 4px;
-		background: linear-gradient(var(--color-mint), rgba(0, 224, 184, 0.3));
-	}
-
-	.hero-bars span.hero-bars-blue {
-		background: linear-gradient(var(--color-blue), rgba(37, 99, 235, 0.3));
+	.ill-icon--core {
+		color: var(--color-mint);
 	}
 
 	@media (max-width: 980px) {
 		.hero {
-			padding: 48px 20px 56px;
+			padding: 48px 20px 40px;
 		}
 
-		.hero-inner {
+		.hero-grid {
 			grid-template-columns: 1fr;
-			gap: 40px;
+			gap: 16px;
+		}
+
+		.hero-visual {
+			margin-top: 44px;
+		}
+
+		.shape {
+			display: none;
 		}
 	}
 
 	@media (max-width: 620px) {
 		.hero {
-			padding-left: 18px;
-			padding-right: 18px;
+			padding: 36px 18px 32px;
 		}
 
-		.hero-stats {
-			grid-template-columns: 1fr;
+		.hero-copy p {
+			font-size: 16.5px;
 		}
 
-		.hero-stat--wide {
-			grid-column: span 1;
+		.hero-panel {
+			border-radius: var(--radius-lg);
+			padding: 12px 12px 0;
 		}
 	}
 </style>

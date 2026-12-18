@@ -1,21 +1,49 @@
 :root {
-	--color-navy: #0b1e3f;
-	--color-navy-alt: #0f274a;
-	--color-card: #123566;
-	--color-mint: #00e0b8;
-	--color-mint-light: #5fedd1;
-	--color-teal: #22cfc6;
-	--color-sky: #3db9da;
-	--color-blue: #2563eb;
-	--color-white: #fff;
-	--color-ink: #e8eef7;
-	--color-ink-soft: #c9d6e8;
-	--color-ink-muted: #9fb0c8;
-	--color-ink-dim: #6b7f9c;
+	/* Seis colores, roles claros */
+	--color-navy: #0b1e3f; /* Azul profundo — Primario: fondos y logotipo positivo */
+	--color-blue: #2563eb; /* Azul eléctrico — Acento: enlaces, botones, punto sobre claro */
+	--color-mint: #00e0b8; /* Aqua — Firma: punto del logo y detalles, solo sobre oscuro */
+	--color-graphite: #1c2533; /* Grafito — Texto: cuerpo de texto y fondos alternos */
+	--color-fog: #f4f6fa; /* Gris niebla — Fondo: secciones y tarjetas */
+	--color-white: #fff; /* Blanco — Base: fondo principal y texto sobre oscuro */
 
-	--font-sans: var(--font-ibm-plex-sans);
+	/* Variantes tonales derivadas de los seis colores base */
+	--color-navy-deep: #071530;
+	--color-navy-soft: #123566;
+
+	/* Tema oscuro: tres niveles de profundidad usando los mismos tonos de marca */
+	--color-paper: var(--color-navy-deep);
+	--color-paper-alt: var(--color-navy);
+	--color-paper-deep: var(--color-navy-soft);
+
+	--ink: rgba(255, 255, 255, 0.92);
+	--ink-muted: rgba(255, 255, 255, 0.64);
+	--ink-dim: rgba(255, 255, 255, 0.46);
+	--ink-on-navy: rgba(255, 255, 255, 0.92);
+	--ink-on-navy-muted: rgba(255, 255, 255, 0.64);
+
+	--line: rgba(255, 255, 255, 0.08);
+	--line-strong: rgba(255, 255, 255, 0.16);
+	--line-on-navy: rgba(255, 255, 255, 0.16);
+
+	--color-blue-soft: rgba(37, 99, 235, 0.16);
+
+	--font-sans: var(--font-inter);
 	--font-mono: var(--font-ibm-plex-mono);
-	--font-display: var(--font-space-grotesk);
+	--font-display: var(--font-sora);
+
+	--radius-sm: 10px;
+	--radius-md: 14px;
+	--radius-lg: 20px;
+	--radius-xl: 28px;
+	--radius-pill: 999px;
+
+	--navbar-height: 70px;
+
+	--gradient-panel: linear-gradient(160deg, var(--color-navy-soft) 0%, var(--color-navy) 55%, var(--color-navy-deep) 100%);
+
+	--shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+	--shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 40px 80px -32px rgba(0, 0, 0, 0.7);
 }
 
 *,
@@ -31,30 +59,38 @@ html {
 
 body {
 	margin: 0;
-	background: var(--color-navy);
-	color: var(--color-ink);
+	background: var(--color-paper);
+	color: var(--ink);
 	font-family: var(--font-sans);
 	overflow-x: hidden;
 }
 
 ::selection {
-	background: rgba(0, 224, 184, 0.28);
-	color: var(--color-white);
+	background: rgba(0, 224, 184, 0.3);
+	color: var(--color-navy-deep);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-blue);
+	outline-offset: 3px;
+	border-radius: 4px;
 }
 
 /* Offsets anchor-link scrolling so section content doesn't land underneath
-   the sticky navbar (~79px desktop, ~60px mobile). */
+   the sticky navbar (~64px desktop, ~56px mobile). */
 section[id] {
-	scroll-margin-top: 96px;
+	scroll-margin-top: 80px;
 }
 
 a {
-	color: var(--color-mint);
-	text-decoration: none;
+	color: var(--ink);
+	text-decoration-color: var(--color-blue);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
 }
 
 a:hover {
-	color: var(--color-mint-light);
+	color: var(--color-mint);
 }
 
 img,
@@ -65,6 +101,13 @@ svg {
 
 button {
 	font-family: inherit;
+}
+
+/* Tabular figures everywhere a number is measured, not merely typed. */
+.figure {
+	font-family: var(--font-mono);
+	font-feature-settings: 'tnum' 1;
+	font-variant-numeric: tabular-nums;
 }
 
 /* Oculta el texto visualmente sin sacarlo del árbol de accesibilidad.
@@ -81,42 +124,15 @@ button {
 	border: 0;
 }
 
-/* Reveal-on-scroll: base hidden state, .is-revealed animates in.
-   Per-grid stagger delays live in each component via :nth-child. */
-[data-reveal] {
+/* Scroll-reveal entrance system (src/scripts/animations.ts).
+   Elements start hidden only once JS has run, so motion has something to
+   animate from, and only while JS can actually bring them back. */
+.js-motion [data-motion] {
 	opacity: 0;
-	transform: translateY(24px);
-	transition:
-		opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-		transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-[data-reveal].is-revealed {
-	opacity: 1;
-	transform: translateY(0);
-}
-
-@keyframes fadeInUp {
-	from {
-		opacity: 0;
-		transform: translateY(22px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-@keyframes ambientFloat1 {
-	50% {
-		transform: translate(34px, -30px);
-	}
-}
-
-@keyframes ambientFloat2 {
-	50% {
-		transform: translate(-40px, 26px);
-	}
+.js-motion [data-motion-stagger] > * {
+	opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -124,16 +140,12 @@ button {
 		scroll-behavior: auto;
 	}
 
-	[data-reveal] {
-		opacity: 1;
-		transform: none;
-		transition: none;
+	#sk-progress {
+		transition: none !important;
 	}
 
-	.hero-fade,
-	.ambient-glow,
-	#sk-progress {
-		animation: none !important;
-		transition: none !important;
+	.js-motion [data-motion],
+	.js-motion [data-motion-stagger] > * {
+		opacity: 1 !important;
 	}
 }

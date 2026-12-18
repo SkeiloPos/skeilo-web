@@ -12,6 +12,7 @@ const cases = [
 		image: kivaImage,
 		alt: 'Captura de la interfaz de KIVA, tienda online de ropa oversize',
 		url: 'https://www.kivactg.com/',
+		label: 'kivactg.com',
 	},
 	{
 		sector: 'SaaS B2B',
@@ -21,52 +22,57 @@ const cases = [
 		image: skeiloPosImage,
 		alt: 'Captura de la interfaz de skeiloPos, plataforma de gestión comercial',
 		url: 'https://www.skeilopos.com/',
+		label: 'skeilopos.com',
 	},
 ];
 ---
 
 <section id="portafolio" class="portfolio">
 	<div class="section-inner">
-		<div data-reveal class="section-head">
-			<div class="section-head-copy">
-				<span class="eyebrow">06 — Casos de éxito</span>
-				<h2>Proyectos reales, resultados medibles.</h2>
-				<p>
-					Estos son algunos de los productos que hemos construido: el sector, el reto y el
-					resultado medible de cada uno.
-				</p>
-			</div>
+		<div class="section-head">
+			<h2>Proyectos reales, resultados medibles.</h2>
+			<p>
+				Estos son algunos de los productos que hemos construido: el sector, el reto y el
+				resultado medible de cada uno.
+			</p>
 		</div>
 
-		<div class="cases-grid">
+		<div class="cases-grid" data-motion-stagger>
 			{
 				cases.map((item) => (
-					<a
-						data-reveal
-						class="case-card"
-						href={item.url}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<div class="case-image">
-							<Image
-								src={item.image}
-								alt={item.alt}
-								width={640}
-								height={323}
-								densities={[1, 2]}
-								format="webp"
-								loading="lazy"
-							/>
+					<a class="case-card" href={item.url} target="_blank" rel="noopener noreferrer">
+						<div class="case-window">
+							<div class="case-window-head">
+								<span class="dot dot--red" aria-hidden="true" />
+								<span class="dot dot--yellow" aria-hidden="true" />
+								<span class="dot dot--green" aria-hidden="true" />
+								<span class="case-window-label">{item.label}</span>
+							</div>
+							<div class="case-image" data-motion="scale-in">
+								<Image
+									src={item.image}
+									alt={item.alt}
+									width={640}
+									height={323}
+									densities={[1, 2]}
+									format="webp"
+									loading="lazy"
+								/>
+							</div>
 						</div>
 						<div class="case-body">
 							<span class="case-sector">{item.sector}</span>
-							{/* El espacio duro ata la flecha a la última palabra del título para
-								que no quede sola en una línea nueva cuando el nombre envuelve. */}
 							<h3>
 								{item.name}
-								{'\u00A0'}
-								<span class="case-arrow" aria-hidden="true">↗</span>
+								<svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="case-arrow" aria-hidden="true">
+									<path
+										d="M4 12 12 4M12 4H6M12 4v6"
+										stroke="currentColor"
+										stroke-width="1.6"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
 							</h3>
 							<p>{item.desc}</p>
 							<div class="case-metric">{item.metric}</div>
@@ -82,7 +88,6 @@ const cases = [
 <style>
 	.portfolio {
 		padding: 96px 24px;
-		border-top: 1px solid rgba(255, 255, 255, 0.07);
 	}
 
 	.section-inner {
@@ -90,80 +95,92 @@ const cases = [
 		margin: 0 auto;
 	}
 
-	.eyebrow {
-		font: 500 12px var(--font-mono);
-		letter-spacing: 0.2em;
-		text-transform: uppercase;
-		color: var(--color-mint);
+	.section-head h2 {
+		font: 700 clamp(28px, 4vw, 44px) / 1.08 var(--font-display);
+		letter-spacing: -0.02em;
+		margin: 0;
+		color: var(--ink);
 	}
 
-	.section-head {
-		display: flex;
-		align-items: flex-end;
-		justify-content: space-between;
-		flex-wrap: wrap;
-		gap: 16px;
-	}
-
-	.section-head-copy {
-		max-width: 640px;
-	}
-
-	.section-head-copy h2 {
-		font: 600 clamp(30px, 4.5vw, 50px) / 1.04 var(--font-display);
-		letter-spacing: -0.025em;
+	.section-head p {
+		font: 400 16.5px / 1.6 var(--font-sans);
+		color: var(--ink-muted);
 		margin: 16px 0 0;
-	}
-
-	.section-head-copy p {
-		font: 400 17px / 1.6 var(--font-sans);
-		color: var(--color-ink-muted);
-		margin: 16px 0 0;
+		max-width: 60ch;
 	}
 
 	.cases-grid {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
-		gap: 20px;
+		gap: 24px;
 		margin: 44px 0 0;
 	}
 
-	.cases-grid > :nth-child(2) {
-		transition-delay: 0.06s;
-	}
 
 	.case-card {
 		display: block;
-		background: rgba(255, 255, 255, 0.025);
-		border: 1px solid rgba(255, 255, 255, 0.08);
-		border-radius: 18px;
+		background: rgba(255, 255, 255, 0.03);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-xl);
 		overflow: hidden;
-		transition: border-color 0.2s;
-	}
-
-	/* La tarjeta es un <a>: se neutraliza el color de enlace global para que
-	   el <h3> siga heredando --color-ink en lugar de teñirse de menta. */
-	.case-card,
-	.case-card:hover {
 		color: inherit;
 		text-decoration: none;
+		box-shadow: var(--shadow-card);
+		transition:
+			transform 0.2s,
+			box-shadow 0.2s;
 	}
 
 	.case-card:hover,
 	.case-card:focus-visible {
-		border-color: rgba(0, 224, 184, 0.35);
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-panel);
 	}
 
 	.case-card:focus-visible {
-		outline: 2px solid var(--color-mint);
-		outline-offset: 3px;
+		outline: 2px solid var(--color-blue);
+		outline-offset: 2px;
+	}
+
+	.case-window {
+		background: var(--gradient-panel);
+		padding: 14px 14px 0;
+	}
+
+	.case-window-head {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		padding: 0 4px 12px;
+	}
+
+	.dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+	}
+
+	.dot--red {
+		background: #ff5f57;
+	}
+	.dot--yellow {
+		background: #febc2e;
+	}
+	.dot--green {
+		background: #28c840;
+	}
+
+	.case-window-label {
+		margin-left: auto;
+		font: 400 11px var(--font-mono);
+		color: var(--ink-on-navy-muted);
 	}
 
 	.case-image {
-		height: 180px;
-		background-color: var(--color-navy);
-		position: relative;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+		height: 190px;
+		background-color: var(--color-paper-alt);
+		border-radius: 10px 10px 0 0;
+		overflow: hidden;
 	}
 
 	.case-image img {
@@ -171,67 +188,69 @@ const cases = [
 		height: 100%;
 		object-fit: cover;
 		display: block;
+		transition: transform 0.3s;
+	}
+
+	.case-card:hover .case-image img {
+		transform: scale(1.04);
 	}
 
 	.case-body {
-		padding: 24px;
+		padding: 26px 28px 28px;
 	}
 
 	.case-sector {
-		font: 400 11px var(--font-mono);
-		letter-spacing: 0.1em;
+		font: 600 11.5px var(--font-mono);
+		letter-spacing: 0.08em;
 		color: var(--color-mint);
 		text-transform: uppercase;
 	}
 
 	.case-body h3 {
-		font: 600 20px var(--font-display);
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font: 600 21px var(--font-display);
 		letter-spacing: -0.01em;
 		margin: 10px 0 0;
+		color: var(--ink);
 	}
 
-	/* Inline (no inline-block) para que el espacio duro impida el corte de
-	   línea; el desplazamiento usa position/left/top, que sí aplican a un
-	   inline, en lugar de transform. */
 	.case-arrow {
-		position: relative;
-		margin-left: 2px;
-		font-size: 0.85em;
-		color: var(--color-ink-dim);
+		color: var(--ink-dim);
 		transition:
-			color 0.2s,
-			left 0.2s,
-			top 0.2s;
+			color 0.15s,
+			transform 0.15s;
 	}
 
 	.case-card:hover .case-arrow,
 	.case-card:focus-visible .case-arrow {
 		color: var(--color-mint);
-		left: 2px;
-		top: -2px;
+		transform: translate(2px, -2px);
 	}
 
 	.case-body p {
-		font: 400 14.5px / 1.55 var(--font-sans);
-		color: var(--color-ink-muted);
-		margin: 8px 0 16px;
+		font: 400 14.5px / 1.6 var(--font-sans);
+		color: var(--ink-muted);
+		margin: 12px 0 18px;
 	}
 
 	.case-metric {
-		font: 700 22px var(--font-display);
-		color: var(--color-mint);
+		font: 600 15px var(--font-sans);
+		color: var(--color-blue);
+		padding-top: 16px;
+		border-top: 1px solid var(--line);
 	}
 
 	@media (max-width: 980px) {
 		.portfolio {
-			padding-top: 64px;
-			padding-bottom: 64px;
+			padding: 64px 24px;
 		}
 	}
 
 	@media (max-width: 620px) {
 		.portfolio {
-			padding: 48px 18px;
+			padding: 52px 18px;
 		}
 
 		.cases-grid {
@@ -240,10 +259,10 @@ const cases = [
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.case-arrow {
+		.case-arrow,
+		.case-card,
+		.case-image img {
 			transition: none;
-			left: 0 !important;
-			top: 0 !important;
 		}
 	}
 </style>

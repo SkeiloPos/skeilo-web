@@ -40,8 +40,7 @@ const faqSchema = {
 
 <section class="faq">
 	<div class="section-inner">
-		<div data-reveal class="section-head">
-			<span class="eyebrow">Preguntas frecuentes</span>
+		<div class="section-head">
 			<h2>Antes de escribirnos, quizá esto te ayude.</h2>
 		</div>
 
@@ -58,7 +57,15 @@ const faqSchema = {
 						>
 							<span>{item.q}</span>
 							<span class="faq-icon" aria-hidden="true">
-								+
+								<svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+									<path
+										d="M4 6.5 8 10.5 12 6.5"
+										stroke="currentColor"
+										stroke-width="1.7"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									></path>
+								</svg>
 							</span>
 						</button>
 						<div class="faq-panel" id={`faq-panel-${i}`} role="region" aria-labelledby={`faq-trigger-${i}`}>
@@ -76,7 +83,6 @@ const faqSchema = {
 <style>
 	.faq {
 		padding: 96px 24px;
-		border-top: 1px solid rgba(255, 255, 255, 0.07);
 	}
 
 	.section-inner {
@@ -88,31 +94,26 @@ const faqSchema = {
 		text-align: center;
 	}
 
-	.eyebrow {
-		font: 500 12px var(--font-mono);
-		letter-spacing: 0.2em;
-		text-transform: uppercase;
-		color: var(--color-mint);
-	}
-
 	.section-head h2 {
-		font: 600 clamp(28px, 4vw, 44px) / 1.06 var(--font-display);
+		font: 700 clamp(28px, 4vw, 44px) / 1.1 var(--font-display);
 		letter-spacing: -0.02em;
-		margin: 14px 0 0;
+		margin: 0;
+		color: var(--ink);
 	}
 
 	.faq-list {
 		display: flex;
 		flex-direction: column;
 		gap: 12px;
-		margin: 40px 0 0;
+		margin: 44px 0 0;
 	}
 
 	.faq-item {
-		background: rgba(255, 255, 255, 0.025);
-		border: 1px solid rgba(255, 255, 255, 0.08);
-		border-radius: 14px;
+		background: rgba(255, 255, 255, 0.03);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
 		overflow: hidden;
+		box-shadow: var(--shadow-card);
 	}
 
 	.faq-trigger {
@@ -121,8 +122,8 @@ const faqSchema = {
 		background: none;
 		border: none;
 		cursor: pointer;
-		color: var(--color-ink);
-		font: 600 17px var(--font-display);
+		color: var(--ink);
+		font: 600 16px var(--font-display);
 		padding: 22px 24px;
 		display: flex;
 		align-items: center;
@@ -131,14 +132,22 @@ const faqSchema = {
 	}
 
 	.faq-icon {
-		color: var(--color-mint);
-		font-size: 22px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 30px;
+		height: 30px;
+		border-radius: 50%;
+		background: var(--color-paper-alt);
+		color: var(--ink-muted);
 		flex: none;
-		transition: transform 0.25s;
+		transition: transform 0.2s;
 	}
 
 	.faq-item.is-open .faq-icon {
-		transform: rotate(45deg);
+		transform: rotate(180deg);
+		background: var(--color-blue-soft);
+		color: var(--color-blue);
 	}
 
 	.faq-panel {
@@ -157,7 +166,7 @@ const faqSchema = {
 
 	.faq-panel-inner p {
 		font: 400 15.5px / 1.65 var(--font-sans);
-		color: var(--color-ink-muted);
+		color: var(--ink-muted);
 		margin: 0;
 		padding: 0 24px 24px;
 		opacity: 0;

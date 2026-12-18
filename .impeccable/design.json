@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "title": "Design System: Skeilo — Panel de Producto",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "primary",
+        "displayName": "Deep Navy",
+        "canonical": "#0b1e3f",
+        "tonalRamp": ["#040c1a", "#071530", "#0b1e3f", "#123566", "#1d4a8c", "#5280c9", "#a9c3ec", "#e3ebfd"]
+      },
+      "navy-deep": {
+        "role": "primary",
+        "displayName": "Navy Deep",
+        "canonical": "#071530",
+        "tonalRamp": ["#020610", "#040c1a", "#071530", "#0b1e3f", "#123566", "#2e5caa", "#5280c9", "#a9c3ec"]
+      },
+      "navy-soft": {
+        "role": "primary",
+        "displayName": "Navy Soft",
+        "canonical": "#123566",
+        "tonalRamp": ["#071530", "#0b1e3f", "#123566", "#1d4a8c", "#3665b0", "#6c93d1", "#a9c3ec", "#e3ebfd"]
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "Electric Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": ["#0b1e3f", "#123566", "#1d4a8c", "#2563eb", "#5386f0", "#8bb0f6", "#c3d7fb", "#e3ebfd"]
+      },
+      "blue-soft": {
+        "role": "secondary",
+        "displayName": "Blue Mist",
+        "canonical": "#e3ebfd",
+        "tonalRamp": ["#2563eb", "#5386f0", "#8bb0f6", "#c3d7fb", "#dbe6fc", "#e3ebfd", "#eef3fe", "#f7faff"]
+      },
+      "mint": {
+        "role": "tertiary",
+        "displayName": "Signature Mint",
+        "canonical": "#00e0b8",
+        "tonalRamp": ["#003f33", "#006652", "#00997a", "#00e0b8", "#3eeccb", "#7af3dc", "#b7f9ec", "#e8fdf8"]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#1c2533",
+        "tonalRamp": ["#0a0d12", "#1c2533", "#323f52", "#4c5d78", "#6d7f9c", "#9aa9bf", "#c7d0dd", "#eceff3"]
+      },
+      "fog": {
+        "role": "neutral",
+        "displayName": "Fog",
+        "canonical": "#f4f6fa",
+        "tonalRamp": ["#c7d0dd", "#dbe1ea", "#e9edf5", "#f4f6fa", "#f7f9fc", "#fafbfd", "#fcfdfe", "#ffffff"]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Paper Deep",
+        "canonical": "#e9edf5",
+        "tonalRamp": ["#c7d0dd", "#d3dae6", "#e0e5ee", "#e9edf5", "#eef1f8", "#f4f6fa", "#f9fafc", "#ffffff"]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#e9edf5", "#eef1f8", "#f2f4fa", "#f4f6fa", "#f8f9fc", "#fbfcfd", "#fdfdfe", "#ffffff"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display / Sora", "purpose": "Section H2s and the Hero H1; also card/FAQ titles at a smaller size." },
+      "body": { "displayName": "Body / Inter", "purpose": "All running copy." },
+      "label": { "displayName": "Label-Mono / IBM Plex Mono", "purpose": "Window-chrome URL labels, sector tags, footer copyright, and any measured figure (the .figure utility, tabular-nums)." }
+    },
+    "shadows": [
+      { "name": "shadow-card", "value": "0 1px 2px rgba(11,30,63,0.05), 0 16px 32px -22px rgba(11,30,63,0.22)", "purpose": "White cards at rest — FAQ items, team cards, case-study cards, the Hero floating fact-card." },
+      { "name": "shadow-panel", "value": "0 2px 4px rgba(7,21,48,0.08), 0 36px 64px -24px rgba(7,21,48,0.42)", "purpose": "Every dark gradient proof panel, and a card's hover state." }
+    ],
+    "motion": [
+      { "name": "btn-transition", "value": "transform 0.15s, background 0.15s, border-color 0.15s, color 0.15s", "purpose": "Default button/link hover transition." },
+      { "name": "faq-panel-transition", "value": "grid-template-rows 0.35s cubic-bezier(0.2, 0.7, 0.2, 1)", "purpose": "FAQ accordion open/close, via grid-template-rows rather than height." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "980px" },
+      { "name": "mobile", "value": "620px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (on light)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The on-light CTA — blue fill, white text. Used for Hero's WhatsApp CTA and the Navbar CTA.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Hablemos por WhatsApp</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; font: 600 15.5px Inter, sans-serif; padding: 15px 26px; border-radius: 14px; background: #2563eb; color: #fff; text-decoration: none; transition: transform 0.15s, background 0.15s; } .ds-btn-primary:hover { transform: translateY(-1px); background: #0b1e3f; } .ds-btn-primary:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary Button (on dark panel)",
+      "kind": "button",
+      "refersTo": "button-dark-primary",
+      "description": "Mint-fill CTA, the one button variant allowed to use mint as a fill — reserved for the Contact section's closing panel, which sits on a dark gradient.",
+      "html": "<a class=\"ds-btn-dark-primary\" href=\"#\">Hablemos por WhatsApp</a>",
+      "css": ".ds-btn-dark-primary { display: inline-flex; align-items: center; font: 600 16px Inter, sans-serif; padding: 16px 30px; border-radius: 14px; background: #00e0b8; color: #071530; text-decoration: none; transition: transform 0.15s, background 0.15s; } .ds-btn-dark-primary:hover { transform: translateY(-1px); background: #19e8c5; }"
+    },
+    {
+      "name": "Secondary / Ghost Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outline button on either ground; border and text brighten on hover.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Ver resultados</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; font: 600 15.5px Inter, sans-serif; padding: 15px 26px; border-radius: 14px; background: transparent; color: #1c2533; border: 1px solid rgba(11,30,63,0.26); text-decoration: none; transition: border-color 0.15s, background 0.15s; } .ds-btn-secondary:hover { border-color: #0b1e3f; background: #fff; }"
+    },
+    {
+      "name": "Screenshot Window",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Signature component: the shared browser-chrome frame for every real product screenshot (Hero, Portfolio).",
+      "html": "<div class=\"ds-window\"><div class=\"ds-window-head\"><span class=\"ds-dot ds-dot--red\"></span><span class=\"ds-dot ds-dot--yellow\"></span><span class=\"ds-dot ds-dot--green\"></span><span class=\"ds-window-label\">skeilopos.com</span></div><div class=\"ds-window-shot\"><img src=\"\" alt=\"Product screenshot\" style=\"width:100%;display:block;\" /></div></div>",
+      "css": ".ds-window { background: linear-gradient(160deg, #123566 0%, #0b1e3f 55%, #071530 100%); border-radius: 28px; padding: 16px 16px 0; box-shadow: 0 2px 4px rgba(7,21,48,0.08), 0 36px 64px -24px rgba(7,21,48,0.42); overflow: hidden; } .ds-window-head { display: flex; align-items: center; gap: 7px; padding: 2px 6px 14px; } .ds-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; } .ds-dot--red { background: #ff5f57; } .ds-dot--yellow { background: #febc2e; } .ds-dot--green { background: #28c840; } .ds-window-label { margin-left: auto; font: 400 12px 'IBM Plex Mono', monospace; color: rgba(255,255,255,0.64); } .ds-window-shot { border-radius: 14px 14px 0 0; overflow: hidden; background: #fff; }"
+    },
+    {
+      "name": "Proof Panel Card (dark)",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Dark gradient panel used for Services grid cells, Resultados band, and Contact's closing CTA.",
+      "html": "<div class=\"ds-panel\"><h3>Automatización</h3><p>Eliminamos las tareas repetitivas que roban horas a tu equipo.</p></div>",
+      "css": ".ds-panel { background: linear-gradient(160deg, #123566 0%, #0b1e3f 55%, #071530 100%); border-radius: 20px; padding: 32px 28px; box-shadow: 0 2px 4px rgba(7,21,48,0.08), 0 36px 64px -24px rgba(7,21,48,0.42); color: #fff; } .ds-panel h3 { font: 600 19px Sora, sans-serif; letter-spacing: -0.01em; margin: 0; } .ds-panel p { font: 400 14.5px/1.6 Inter, sans-serif; color: rgba(255,255,255,0.92); margin: 10px 0 0; }"
+    },
+    {
+      "name": "Light Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White card with hairline border — FAQ items, team cards, case-study cards.",
+      "html": "<div class=\"ds-card\"><h3>Deimer Restrepo</h3><div class=\"ds-card-meta\">Co-founder · Ing. de Sistemas</div></div>",
+      "css": ".ds-card { background: #fff; border: 1px solid rgba(11,30,63,0.13); border-radius: 20px; padding: 24px; box-shadow: 0 1px 2px rgba(11,30,63,0.05), 0 16px 32px -22px rgba(11,30,63,0.22); } .ds-card h3 { font: 600 20px Sora, sans-serif; letter-spacing: -0.01em; margin: 0; color: #1c2533; } .ds-card-meta { font: 500 12.5px Inter, sans-serif; color: #2563eb; margin-top: 6px; }"
+    },
+    {
+      "name": "FAQ Accordion Item",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Single-open accordion item; icon chip rotates and recolors on open.",
+      "html": "<div class=\"ds-faq-item\"><button class=\"ds-faq-trigger\"><span>¿Cuánto cuesta un proyecto a medida?</span><span class=\"ds-faq-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></button></div>",
+      "css": ".ds-faq-item { background: #fff; border: 1px solid rgba(11,30,63,0.13); border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px rgba(11,30,63,0.05), 0 16px 32px -22px rgba(11,30,63,0.22); } .ds-faq-trigger { width: 100%; text-align: left; background: none; border: none; cursor: pointer; color: #1c2533; font: 600 16px Sora, sans-serif; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; } .ds-faq-icon { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: #f4f6fa; color: #0b1e3f; transition: transform 0.2s; } .ds-faq-trigger:hover .ds-faq-icon { background: #e3ebfd; color: #2563eb; }"
+    },
+    {
+      "name": "Navbar",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Sticky light navbar with hairline border, muted links, and a solid navy CTA pill.",
+      "html": "<nav class=\"ds-navbar\"><span class=\"ds-logo\">skeilo<span class=\"ds-logo-dot\">.</span></span><div class=\"ds-nav-links\"><a href=\"#\">Servicios</a><a href=\"#\">Proceso</a></div><a class=\"ds-nav-cta\" href=\"#\">Hablemos</a></nav>",
+      "css": ".ds-navbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; background: #fff; border-bottom: 1px solid rgba(11,30,63,0.26); } .ds-logo { font: 700 21px Sora, sans-serif; letter-spacing: -0.02em; color: #0b1e3f; } .ds-logo-dot { color: #2563eb; } .ds-nav-links { display: flex; gap: 28px; } .ds-nav-links a { color: rgba(28,37,51,0.68); font: 500 14.5px Inter, sans-serif; text-decoration: none; } .ds-nav-links a:hover { color: #0b1e3f; text-decoration: underline; text-decoration-color: #2563eb; } .ds-nav-cta { background: #0b1e3f; color: #fff; font: 600 14px Inter, sans-serif; padding: 10px 18px; border-radius: 10px; text-decoration: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Panel de Producto",
+    "overview": "Skeilo's marketing page reads like the site of a real shipped product, not a generic AI-agency pitch. The dominant register is a light, confident paper canvas — most of the page is white or cool fog, with graphite body text, never pure black. Proof is staged inside dark navy gradient panels that punctuate the light flow at specific, repeatable moments: a product screenshot in a browser-chrome frame, a feature stat, a 2x2 services grid, a four-cell results band, and the closing contact CTA. The dark panel is never the ground — it is always a bounded, shadow-lifted surface sitting on top of the light page, the one place accent color (mint) and heavier contrast live.\n\nThis replaced an earlier, rejected register: a full-page dark background with blurred ambient glow blobs, gradient-clipped stat numbers, eyebrow/kicker labels, and emoji icons. None of that survives. The page shows only real artifacts — two real product screenshots (KIVA, skeiloPos) inside an honest three-dot window-chrome frame, drawn-SVG icons in one stroke weight, and a testimonial section that stays a candid, dashed-border placeholder rather than an invented quote.",
+    "keyCharacteristics": [
+      "Light paper ground (white / fog) as the page's resting state; dark gradient panels are the exception, used only for proof.",
+      "Six-color brand system with a strict light/dark accent split: blue is the on-light accent, mint is reserved for dark grounds.",
+      "Real screenshots framed in a shared \"browser window\" convention (three dots + mono-font URL label), never an invented UI.",
+      "Sora for display headings, Inter for body copy, IBM Plex Mono for labels and any measured figure.",
+      "No eyebrow/kicker labels, no emoji or unicode-arrow icons, no scroll-triggered entrance motion — content renders visible immediately."
+    ],
+    "rules": [
+      { "name": "The Mint-on-Dark-Only Rule", "body": "Mint (--color-mint) fills or colors text only when the surface beneath it is a dark panel (--gradient-panel or --color-navy-deep). On the light page, the equivalent role is always blue. This rule was violated once during this build (a mint-filled Hero CTA) and caught in finish review; the shipped Hero CTA is blue.", "section": "colors" },
+      { "name": "The Real Screenshot Rule", "body": "Every screenshot frame (Hero, Portfolio) shows one of the two real shipped products inside the shared three-dot browser-chrome convention. No invented dashboard or UI mockup is staged as proof.", "section": "colors" },
+      { "name": "The No-Kicker Rule", "body": "No eyebrow/kicker label appears above any heading anywhere in the system. Headings carry their own weight through size and Sora's display character, not a small label above them.", "section": "typography" },
+      { "name": "The No-Glow Rule", "body": "No blurred ambient glow, radial gradient blob, or soft-focus light effect appears anywhere. Depth comes only from the two defined box-shadows (--shadow-card, --shadow-panel).", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep mint strictly to dark-panel surfaces (icons, stat figures, the Contact CTA fill, the footer logo dot) — never as a fill or text color on the light page.",
+      "Do frame every real product screenshot in the shared three-dot browser-chrome window, with a mono-font URL label.",
+      "Do use IBM Plex Mono with tabular-nums (the .figure utility) for any numeral that represents a measured or counted value.",
+      "Do scale radius with surface size: 10px small chips → 14px buttons → 20-28px cards and panels.",
+      "Do lift every raised surface with one of the two defined shadows (--shadow-card / --shadow-panel); never a blurred glow."
+    ],
+    "donts": [
+      "Don't add an eyebrow/kicker label above a heading. The system has none; headings carry their own weight.",
+      "Don't use emoji or unicode arrows as icons. Only the drawn single-stroke-weight SVG icon set appears.",
+      "Don't reintroduce scroll-triggered entrance motion (hide-then-fade on data-reveal). It was removed project-wide for this build; content renders visible immediately. src/components/Diagnostico.astro still carries data-reveal attributes from before the removal — it is a pre-existing orphaned file excluded from this system, not a pattern to extend.",
+      "Don't invent a client-logo strip, a fabricated reviewer quote, or a dashboard screenshot Skeilo doesn't actually have. Testimonio stays an honest dashed-border placeholder until a real review exists.",
+      "Don't add a blurred ambient glow / radial gradient blob anywhere. Depth comes only from the two defined box-shadows."
+    ]
+  }
+}
